@@ -1,0 +1,19 @@
+Windows run steps:
+
+1. Open PowerShell in this folder.
+2. Rebuild:
+   mingw32-make clean
+   mingw32-make
+
+3. Test engine alone:
+   .\build\minichess-ubgi.exe
+   then type:
+   ubgi
+   isready
+   position startpos
+   go movetime 100
+
+4. Tournament:
+   py -m cli.cli --white .\build\minichess-ubgi.exe --black .\build\minimax-strong-ubgi.exe --games 5 --time 100
+
+This version patches cli/cli.py to communicate with the engine step-by-step on Windows instead of sending setup commands all at once.
